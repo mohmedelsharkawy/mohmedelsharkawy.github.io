@@ -74,6 +74,8 @@ ABOUT = f"""
         Prof. Ayman El-Baz and Prof. Adel Elmaghraby. My research builds reliable and explainable AI for medical
         imaging, with a focus on the retina: transformer and graph models that segment the retinal layers and grade
         diabetic retinopathy and age-related macular degeneration from OCT, OCT angiography and fundus images.
+        I am an author or co-author of more than 50 peer-reviewed publications and review for journals including
+        IEEE Transactions on Medical Imaging and Medical Image Analysis.
         I have also worked on lung assessment for COVID-19, which led to two U.S. patents, and on breast and
         thyroid cancer imaging. I am also an Assistant Lecturer in the Information Technology Department at
         <a href="https://www.mans.edu.eg/en" target="_blank" rel="noopener">Mansoura University</a>, Egypt.
@@ -82,7 +84,7 @@ ABOUT = f"""
 EDUCATION = [
     ('Ph.D. in Computer Science and Engineering', 'University of Louisville, USA (2023–Present)',
      ['Advisors: Prof. Ayman El-Baz and Prof. Adel Elmaghraby']),
-    ('M.Sc.', 'Mansoura University, Egypt, and University of Louisville, USA (2016–2022)',
+    ('M.Sc. in Computer Science', 'University of Louisville, USA, and Mansoura University, Egypt, joint program (2016–2022)',
      ['Thesis: “Role of Machine Learning in Early Detection of Retinal Diseases”',
       'Best Dissertation Award (Master’s), Mansoura University']),
     ('B.Sc. in Information Technology', 'Mansoura University, Egypt (2011–2015)',
@@ -92,13 +94,27 @@ EDUCATION = [
 
 EXPERIENCE = [
     ('University of Louisville', 'https://louisville.edu/', [
+        ('Doctoral Researcher',
+         ['Develop end-to-end deep learning pipelines for retinal disease detection and grading, from preprocessing and training to baseline comparisons, ablation studies, statistical evaluation and visual explanation.',
+          'Co-developed a clinically explainable AI system for grading age-related macular degeneration: 90.82% accuracy on 1,285 OCT images (IEEE JBHI 2024).',
+          'Developed CrossDR, which combines 2D slice features and 3D context through cross-attention: 94.0% accuracy on 481 volumetric OCT scans (ICIP 2025).',
+          'Built OCT-Trans, a transformer that integrates structural and texture biomarkers: 96.68% accuracy and 96.12% F1 in a 541-patient study (ISBI 2025).',
+          'Developed TransNetOCT for prior-shape-guided 3D-OCT retinal-layer segmentation (ICPR 2024) and ISGM-DR for slice-guided diagnosis (ISBI 2025), and led the development of Fused-AETNet for diabetic retinopathy classification (IEEE Access 2025).',
+          'Mentor graduate and undergraduate researchers in reproducible machine learning, Git, Python and scientific writing.'],
+         'January 2023–Present'),
         ('Graduate Teaching Assistant, Department of Bioengineering',
          'Lab and tutorial sessions for Bioengineering Measurements, Biosystems &amp; Signals, and Computer Tools for Medical Image Analysis.',
          'January 2023–Present'),
     ]),
+    ('University of Louisville &amp; Mansoura University', None, [
+        ('Graduate Researcher, Joint M.Sc. Program',
+         ['Designed a 3D-OCT diagnostic framework using higher-order spatial appearance modeling for early detection of diabetic retinopathy (Diagnostics and ISBI 2022).',
+          'Co-developed retinal-layer segmentation and chest X-ray feature-analysis methods (Medical Physics and Scientific Reports 2021).'],
+         '2019–2022'),
+    ]),
     ('Mansoura University', 'https://www.mans.edu.eg/en', [
         ('Assistant Lecturer, Information Technology Department',
-         'Lab and tutorial sessions for Logic Circuits, Electronics Fundamentals, Network Programming, Object-Oriented Programming, Mobile Computing, Fundamentals of Programming and Fundamentals of Statistics.',
+         'Lab and tutorial sessions for Logic Circuits, Electronics Fundamentals, Network Programming, Object-Oriented Programming, Mobile Computing, Fundamentals of Programming and Fundamentals of Statistics, for cohorts of 100+ students. Mentored computer vision and machine learning capstone projects and co-supervised joint M.Sc. research with the University of Louisville on retinal disease detection.',
          'March 2015–Present'),
     ]),
 ]
@@ -114,7 +130,8 @@ AWARDS = [
     ('College excellence award in all four undergraduate years', 'Mansoura University', '2011–2015'),
 ]
 
-REVIEWING = ['IEEE Journal of Biomedical and Health Informatics', 'Scientific Reports', 'Artificial Intelligence in Medicine',
+REVIEWING = ['IEEE Transactions on Medical Imaging', 'Medical Image Analysis',
+             'IEEE Journal of Biomedical and Health Informatics', 'Scientific Reports', 'Artificial Intelligence in Medicine',
              'Artificial Intelligence Review', 'Computers in Biology and Medicine', 'PLOS ONE', 'ISA Transactions',
              'IEEE Access', 'Diagnostics', 'MICCAI', 'ISBI', 'ICPR']
 
@@ -378,16 +395,24 @@ def education_html():
     return '\n'.join(rows)
 
 
+def role_text(text):
+    """One sentence after the role name, or a bullet list when given a list."""
+    if isinstance(text, str):
+        return f' – {text}'
+    return '\n              <ul class="role-points">' + ''.join(f'\n                <li>{t}</li>' for t in text) + '\n              </ul>'
+
+
 def experience_html():
     rows = []
     for org, url, roles in EXPERIENCE:
+        name = f'<a href="{url}" target="_blank" rel="noopener">{org}</a>' if url else org
         r = ''.join(f"""
             <div class="role">
-              <strong>{title}</strong> – {text}
+              <strong>{title}</strong>{role_text(text)}
               <span class="role-dates">{dates}</span>
             </div>""" for title, text, dates in roles)
         rows.append(f"""        <li class="experience-item">
-          <div class="org-name"><strong><a href="{url}" target="_blank" rel="noopener">{org}</a></strong></div>
+          <div class="org-name"><strong>{name}</strong></div>
           <div class="roles">{r}
           </div>
         </li>""")
@@ -610,7 +635,7 @@ def build_cv():
     </section>
 
     <section id="experience">
-      <h2>Teaching Experience</h2>
+      <h2>Research &amp; Teaching Experience</h2>
       <ul class="experience-list">
 {experience_html()}
       </ul>
@@ -646,8 +671,10 @@ def build_cv():
     <section id="skills">
       <h2>Skills &amp; Languages</h2>
       <ul>
-        <li><strong>Programming:</strong> Python, MATLAB, R</li>
-        <li><strong>Tools:</strong> LaTeX, Overleaf, Microsoft Office</li>
+        <li><strong>Programming &amp; frameworks:</strong> Python, MATLAB, R, SQL; TensorFlow, PyTorch, Keras, scikit-learn, MONAI, OpenCV, Hugging Face Transformers</li>
+        <li><strong>Algorithms &amp; evaluation:</strong> 2D/3D segmentation, classification, CNNs, vision transformers, cross-attention, feature fusion, biomarker extraction, statistical analysis, ablation studies, Grad-CAM, SHAP</li>
+        <li><strong>Imaging:</strong> OCT, OCT angiography, fundus, X-ray, MRI, CT</li>
+        <li><strong>Tools:</strong> Git, Jupyter, Linux/Windows, LaTeX, Overleaf, Microsoft Office</li>
         <li><strong>Languages:</strong> Arabic (native), English (very good)</li>
       </ul>
     </section>
