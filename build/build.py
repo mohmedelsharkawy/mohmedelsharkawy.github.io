@@ -20,13 +20,13 @@ import random
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSS_VERSION = __import__('hashlib').md5(open(os.path.join(ROOT, 'assets', 'css', 'site.css'), 'rb').read()).hexdigest()[:8]
 PUBS = json.load(open(os.path.join(ROOT, 'build', 'pubs.json'), encoding='utf8'))
 
 ME = 'Elsharkawy'
 NAME = 'Mohamed Elsharkawy'
 ROLE = 'PhD Student in Computer Science &amp; Engineering, University of Louisville'
 ROLE2 = 'Assistant Lecturer, Information Technology Department, Mansoura University'
-INTERESTS = 'Explainable AI for medical imaging · Retinal OCT, OCT angiography and fundus analysis · Transformers and graph neural networks'
 EMAIL = 'mohamed.elsharkawy@louisville.edu'
 SCHOLAR = 'https://scholar.google.com/citations?user=IknnHU4AAAAJ&amp;hl=en'
 LINKEDIN = 'https://www.linkedin.com/in/mohamed-elsharkawy-740b4697/'
@@ -398,7 +398,7 @@ def head(title, desc, path):
   <meta property="og:image" content="{SITE}/assets/images/sharkawy.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a73e8'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EME%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v={CSS_VERSION}">
   <script data-goatcounter="https://mohmedelsharkawy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -445,7 +445,7 @@ def patents_html():
 
 
 def news_html():
-    return '\n'.join(f'        <li><span class="news-date">{d}</span><span class="news-text">{t}</span></li>' for d, t in NEWS)
+    return '\n'.join(f'        <tr><td class="news-date">{d}</td><td class="news-text">{t}</td></tr>' for d, t in NEWS)
 
 
 def education_html():
@@ -520,7 +520,6 @@ def build_home():
         <h1>{NAME}</h1>
         <p>{ROLE}</p>
         <p class="role2">{ROLE2}</p>
-        <p class="interests">{INTERESTS}</p>
         {socials()}
       </div>
     </header>
@@ -531,9 +530,9 @@ def build_home():
 
     <section id="news">
       <h2>News</h2>
-      <ul class="news">
+      <table class="news">
 {news_html()}
-      </ul>
+      </table>
     </section>
 
     <section id="research">
