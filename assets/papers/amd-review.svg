@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+<rect width="300" height="200" fill="#f6f9fc"/>
+<defs><radialGradient id="g" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#f7b267"/><stop offset=".7" stop-color="#e07a3f"/><stop offset="1" stop-color="#b8502a"/></radialGradient><clipPath id="c"><circle cx="226" cy="130" r="60"/></clipPath></defs>
+<circle cx="226" cy="130" r="60" fill="url(#g)"/>
+<g clip-path="url(#c)"><path d="M256,124 Q227,102 169,74" fill="none" stroke="#9c2f1c" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M256,124 Q242,84 210,24" fill="none" stroke="#9c2f1c" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M256,124 Q242,164 209,223" fill="none" stroke="#9c2f1c" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M256,124 Q227,146 182,176" fill="none" stroke="#9c2f1c" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M256,124 Q273,86 306,25" fill="none" stroke="#9c2f1c" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M256,124 Q273,162 303,223" fill="none" stroke="#9c2f1c" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g>
+<circle cx="256" cy="124" r="11" fill="#ffe7a3"/>
+<circle cx="212" cy="132" r="9" fill="#93381f" opacity=".55"/>
+<circle cx="222" cy="157" r="1.7" fill="#ffe7a3" opacity=".9"/>
+<circle cx="213" cy="145" r="2.0" fill="#ffe7a3" opacity=".9"/>
+<circle cx="188" cy="148" r="2.2" fill="#ffe7a3" opacity=".9"/>
+<circle cx="225" cy="143" r="3.2" fill="#ffe7a3" opacity=".9"/>
+<circle cx="234" cy="141" r="2.2" fill="#ffe7a3" opacity=".9"/>
+<circle cx="202" cy="116" r="2.7" fill="#ffe7a3" opacity=".9"/>
+<circle cx="188" cy="132" r="3.0" fill="#ffe7a3" opacity=".9"/>
+<circle cx="199" cy="124" r="1.7" fill="#ffe7a3" opacity=".9"/>
+<circle cx="232" cy="125" r="1.9" fill="#ffe7a3" opacity=".9"/>
+<text x="16" y="42" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#0c3c78">AMD review</text>
+<text x="16" y="68" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#4a5a6c">AI for AMD · review</text>
+</svg>

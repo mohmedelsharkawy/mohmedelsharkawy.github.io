@@ -25,6 +25,8 @@ PUBS = json.load(open(os.path.join(ROOT, 'build', 'pubs.json'), encoding='utf8')
 ME = 'Elsharkawy'
 NAME = 'Mohamed Elsharkawy'
 ROLE = 'PhD Student in Computer Science &amp; Engineering, University of Louisville'
+ROLE2 = 'Assistant Lecturer, Information Technology Department, Mansoura University'
+INTERESTS = 'Explainable AI for medical imaging · Retinal OCT, OCT angiography and fundus analysis · Transformers and graph neural networks'
 EMAIL = 'mohamed.elsharkawy@louisville.edu'
 SCHOLAR = 'https://scholar.google.com/citations?user=IknnHU4AAAAJ&amp;hl=en'
 LINKEDIN = 'https://www.linkedin.com/in/mohamed-elsharkawy-740b4697/'
@@ -35,11 +37,41 @@ CV_PDF = '/assets/files/elsharkawycv.pdf'
 SITE = 'https://mohmedelsharkawy.github.io'
 UPDATED = 'December 2026'
 
+# ------------------------------------------------------- order of the lists
+# Publications are listed journal articles first, then conference papers, each
+# ordered by the standing of the venue (impact factor and reputation in medical
+# imaging; Google Scholar h5-index for the conferences), then newest first.
+# Edit these two lists to change the order.
+JOURNAL_ORDER = ['Artificial Intelligence Review', 'IEEE Journal of Biomedical and Health Informatics',
+                 'Artificial Intelligence in Medicine', 'American Journal of Ophthalmology', 'Medical Physics',
+                 'Scientific Reports', 'IEEE Access', 'Sensors', 'Diagnostics', 'Applied Sciences',
+                 'Mansoura Engineering Journal']
+CONFERENCE_ORDER = ['IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)',
+                    'IEEE International Conference on Image Processing (ICIP)',
+                    'International Conference on Pattern Recognition (ICPR)',
+                    'IEEE International Symposium on Biomedical Imaging (ISBI)']
+TYPE_ORDER = ['journal', 'conference', 'chapter', 'patent', 'abstract', 'preprint']
+
+
+def standing(p):
+    """Sort key: type, standing of the venue, then newest first."""
+    lst = JOURNAL_ORDER if p['type'] == 'journal' else CONFERENCE_ORDER if p['type'] == 'conference' else []
+    rank = lst.index(p['venue']) if p['venue'] in lst else len(lst)
+    date = p.get('date') or f"{p['year']}-01-01"
+    if p['type'] == 'patent':                       # granted patents before applications
+        rank = 1 if 'Application' in p['venue'] else 0
+    return (TYPE_ORDER.index(p['type']), rank, ''.join(chr(255 - ord(c)) for c in date))
+
+
 # ---------------------------------------------------------------- home page
-# Papers shown on the home page, newest first. "key" is the DOI (or the URL
+# Papers shown on the home page (journal articles first, ordered by standing()). "key" is the DOI (or the URL
 # for work without one). "img" is a file in assets/papers/; when "tile" is
 # given instead, a simple drawing is generated (see the tile_* functions).
 SELECTED = [
+    dict(key='10.1007/s10462-024-10883-3', venue='Artificial Intelligence Review 2024',
+         tile=dict(kind='fundus', name='AMD review', sub='AI for AMD · review', seed=8)),
+    dict(key='10.1016/j.artmed.2025.103221', venue='Artificial Intelligence in Medicine 2025',
+         tile=dict(kind='oct', name='DR review', sub='AI for DR · review', seed=40, pal='teal')),
     dict(key='10.1007/978-3-032-31438-3_40', venue='ICPR 2026',
          tile=dict(kind='graph', name='EG-SPXNet', sub='Graph · retinal grading', seed=11)),
     dict(key='10.1109/icassp55912.2026.11462802', venue='ICASSP 2026',
@@ -70,20 +102,46 @@ SELECTED = [
 ABOUT = f"""
       <p>
         I’m Mohamed Elsharkawy, a PhD student in Computer Science and Engineering at the
-        <a href="https://louisville.edu/" target="_blank" rel="noopener">University of Louisville</a>, advised by
-        Prof. Ayman El-Baz and Prof. Adel Elmaghraby. My research builds reliable and explainable AI for medical
-        imaging, with a focus on the retina: transformer and graph models that segment the retinal layers and grade
-        diabetic retinopathy and age-related macular degeneration from OCT, OCT angiography and fundus images.
-        I am an author or co-author of more than 50 peer-reviewed publications and review for journals including
-        IEEE Transactions on Medical Imaging and Medical Image Analysis.
-        I have also worked on lung assessment for COVID-19, which led to two U.S. patents, and on breast and
-        thyroid cancer imaging. I am also an Assistant Lecturer in the Information Technology Department at
+        <a href="https://louisville.edu/" target="_blank" rel="noopener">University of Louisville</a> and an Assistant
+        Lecturer in the Information Technology Department at
         <a href="https://www.mans.edu.eg/en" target="_blank" rel="noopener">Mansoura University</a>, Egypt.
+        I build reliable and explainable AI for medical imaging, with a focus on the retina.
+      </p>
+      <p>
+        My research turns retinal scans into clinically meaningful decisions. I design transformer, graph-based and
+        foundation models that segment the retinal layers in 3D optical coherence tomography (OCT) and grade diabetic
+        retinopathy and age-related macular degeneration from OCT, OCT angiography and fundus images, with explanations
+        that clinicians can check: a biomarker-based, clinically explainable AMD grading system (IEEE JBHI), 2D–3D
+        cross-attention for diabetic retinopathy (ICIP), and interpretable superpixel graph networks (ICPR). Beyond the
+        eye, I have worked on lung assessment for COVID-19 from CT and chest X-ray, which led to two granted U.S. patents,
+        and on breast and thyroid cancer imaging; a further U.S. patent application, on AMD detection and grading, was
+        published in 2026.
+      </p>
+      <p>
+        I have authored or co-authored more than 50 peer-reviewed publications, including articles in
+        <em>Artificial Intelligence Review</em>, <em>IEEE Journal of Biomedical and Health Informatics</em>,
+        <em>Artificial Intelligence in Medicine</em>, <em>American Journal of Ophthalmology</em>, <em>Medical Physics</em>
+        and <em>Scientific Reports</em>, and papers at ICASSP, ICIP, ICPR and ISBI. I also serve as a peer reviewer for
+        <em>IEEE Transactions on Medical Imaging</em>, <em>Medical Image Analysis</em> and other journals and conferences.
+        My work has been recognized with the University of Louisville Exemplary Research Scholarship Award (2023, 2024),
+        two Research!Louisville awards and Mansoura University’s Best Master’s Dissertation Award.
       </p>"""
+
+# Recent news (newest first): (month and year, text). Keep it short.
+NEWS = [
+    ('Oct 2026', 'U.S. patent application on the detection and grading of age-related macular degeneration published (US 2026/0311875 A1).'),
+    ('Aug 2026', 'Two papers at ICPR 2026: <em>EG-SPXNet</em>, interpretable superpixel graph networks for retinal disease grading, and supergraph attention for multimodal diabetic retinopathy classification from OCT.'),
+    ('May 2026', '<em>F2G-AMD</em>, feature-to-graph affinity for AMD grading from fundus images, at ICASSP 2026.'),
+    ('Apr 2026', '<em>ProtoStage-NET</em>, a clinically guided foundation model with prototypical learning, and a layer-aware OCT screening model for diabetic retinopathy at ISBI 2026.'),
+    ('Apr 2026', 'Review on explainable AI for glaucoma detection and classification in <em>Artificial Intelligence Review</em>.'),
+    ('Dec 2025', 'U.S. Patent 12,512,222, <em>Assessment of pulmonary function in coronavirus patients</em>, granted.'),
+    ('Oct 2025', 'Review on AI for diagnosing and grading diabetic retinopathy in <em>Artificial Intelligence in Medicine</em>.'),
+    ('Sep 2025', '<em>CrossDR</em>, 2D–3D cross-attention for diabetic retinopathy classification, at ICIP 2025.'),
+]
 
 EDUCATION = [
     ('Ph.D. in Computer Science and Engineering', 'University of Louisville, USA (2023–Present)',
-     ['Advisors: Prof. Ayman El-Baz and Prof. Adel Elmaghraby']),
+     ['Research: explainable deep learning for retinal OCT, OCT angiography and fundus imaging']),
     ('M.Sc. in Computer Science', 'University of Louisville, USA, and Mansoura University, Egypt, joint program (2016–2022)',
      ['Thesis: “Role of Machine Learning in Early Detection of Retinal Diseases”',
       'Best Dissertation Award (Master’s), Mansoura University']),
@@ -375,9 +433,8 @@ def footer():
 
 def patents_html():
     rows = []
-    for p in PUBS:
-        if p['type'] != 'patent':
-            continue
+    granted_first = lambda p: ('Application' in p['venue'], ''.join(chr(255 - ord(c)) for c in p.get('date', '')))   # noqa: E731
+    for p in sorted((p for p in PUBS if p['type'] == 'patent'), key=granted_first):
         det = f', {esc(p["details"])}' if p.get('details') else ''
         rows.append(f"""        <li>
           <strong><a href="{esc(p['url'])}" target="_blank" rel="noopener">{esc(p['title'])}</a></strong><br>
@@ -385,6 +442,10 @@ def patents_html():
           {esc(p['venue'])}{det}
         </li>""")
     return '\n'.join(rows)
+
+
+def news_html():
+    return '\n'.join(f'        <li><span class="news-date">{d}</span><span class="news-text">{t}</span></li>' for d, t in NEWS)
 
 
 def education_html():
@@ -427,7 +488,7 @@ def awards_html():
 def build_home():
     os.makedirs(os.path.join(ROOT, 'assets', 'papers'), exist_ok=True)
     pubs = []
-    for s in SELECTED:
+    for s in sorted(SELECTED, key=lambda s: standing(by_key(s['key']))):
         p = by_key(s['key'])
         if 'tile' in s:
             fn = (s['tile']['name'] or s['key'].split('/')[-1]).lower()
@@ -458,7 +519,8 @@ def build_home():
       <div class="header-info">
         <h1>{NAME}</h1>
         <p>{ROLE}</p>
-        <p class="interests">Medical image analysis · Machine learning · Computer vision</p>
+        <p class="role2">{ROLE2}</p>
+        <p class="interests">{INTERESTS}</p>
         {socials()}
       </div>
     </header>
@@ -467,10 +529,17 @@ def build_home():
       <h2>About Me</h2>{ABOUT}
     </section>
 
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+{news_html()}
+      </ul>
+    </section>
+
     <section id="research">
-      <h2>Publications</h2>
+      <h2>Selected Publications</h2>
       <p class="section-note">
-        Selected papers. See the <a href="/publications/">full list of {n} publications and patents</a> or
+        Journal articles first, then conference papers. See the <a href="/publications/">full list of {n} publications and patents</a> or
         <a href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar</a>.
       </p>
 
@@ -529,11 +598,12 @@ def build_publications():
     buttons = f'<button type="button" class="filter is-on" data-type="all" aria-pressed="true">All ({len(PUBS)})</button>' + ''.join(
         f'<button type="button" class="filter" data-type="{t}" aria-pressed="false">{plural[t]} ({counts[t]})</button>' for t in order if counts[t])
     blocks = []
-    for year in sorted({p['year'] for p in PUBS}, reverse=True):
+    for typ in order:
+        group = sorted((p for p in PUBS if p['type'] == typ), key=standing)
+        if not group:
+            continue
         items = []
-        for p in PUBS:
-            if p['year'] != year:
-                continue
+        for p in group:
             first = ME in p['authors'][0]
             items.append(f"""          <li class="pub-entry" data-type="{p['type']}" data-first="{'yes' if first else 'no'}">
             <span class="badge badge-{p['type']}">{TYPE_LABEL[p['type']]}</span>
@@ -541,8 +611,8 @@ def build_publications():
             <span class="pub-authors">{authors_html(p['authors'])}</span><br>
             <span class="pub-venue">{venue_line(p)}</span>
           </li>""")
-        blocks.append(f"""      <section class="year-block" data-year="{year}">
-        <h2>{year}</h2>
+        blocks.append(f"""      <section class="year-block" data-type="{typ}">
+        <h2>{plural[typ]} <span class="count">({len(group)})</span></h2>
         <ul class="pub-list">
 {chr(10).join(items)}
         </ul>
@@ -551,7 +621,8 @@ def build_publications():
     desc = f'Full list of publications and patents of {NAME}: journal articles, conference papers, book chapters and patents.'
     page = head(f'Publications - {NAME}', desc, '/publications/') + nav('Publications') + f"""    <header class="page-head">
       <h1>Publications</h1>
-      <p>{len(PUBS)} entries, newest first. Titles link to the publisher’s page.
+      <p>{len(PUBS)} entries. Journal articles come first, then conference papers, each ordered by the standing of the
+         venue and then by date. Titles link to the publisher’s page.
          Citation counts are on <a href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar</a>.</p>
     </header>
 

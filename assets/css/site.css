@@ -218,3 +218,11 @@ a.pub-title:hover { color: var(--link); }
   .container { box-shadow: none; margin: 0; max-width: none; }
   .top-nav, .filters, .cv-button { display: none !important; }
 }
+
+/* news (home page) */
+.news li { display: flex; gap: 14px; margin-bottom: 8px; line-height: 1.45; }
+.news-date { flex: 0 0 74px; color: var(--muted); font-weight: 600; font-size: 0.95em; }
+.news-text { flex: 1; min-width: 0; }
+.header-info p.role2 { font-size: 1.05em; margin-top: -4px; }
+.year-block h2 .count { color: var(--muted); font-weight: normal; font-size: 0.8em; }
+@media (max-width: 600px) { .news li { flex-direction: column; gap: 2px; } .news-date { flex: none; } }
