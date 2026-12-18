@@ -15,5 +15,5 @@
 <circle cx="234" cy="127" r="2.7" fill="#ffe7a3" opacity=".9"/>
 <circle cx="220" cy="160" r="2.7" fill="#ffe7a3" opacity=".9"/>
 <text x="16" y="42" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#0c3c78">F2G-AMD</text>
-<text x="16" y="68" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#4a5a6c">Fundus · AMD</text>
+<text x="16" y="68" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#4a5a6c">Fundus · AMD</text>
 </svg>

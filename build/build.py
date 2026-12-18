@@ -69,9 +69,9 @@ def standing(p):
 # given instead, a simple drawing is generated (see the tile_* functions).
 SELECTED = [
     dict(key='10.1007/s10462-024-10883-3', venue='Artificial Intelligence Review 2024',
-         tile=dict(kind='fundus', name='AMD review', sub='AI for AMD · review', seed=8)),
+         tile=dict(kind='review', name='AMD review', sub='Survey · fundus + OCT', seed=8, pal='warm')),
     dict(key='10.1016/j.artmed.2025.103221', venue='Artificial Intelligence in Medicine 2025',
-         tile=dict(kind='oct', name='DR review', sub='AI for DR · review', seed=40, pal='teal')),
+         tile=dict(kind='review', name='DR review', sub='Survey · OCT, OCTA, fundus', seed=40, pal='blue')),
     dict(key='10.1007/978-3-032-31438-3_40', venue='ICPR 2026',
          tile=dict(kind='graph', name='EG-SPXNet', sub='Graph · retinal grading', seed=11)),
     dict(key='10.1109/icassp55912.2026.11462802', venue='ICASSP 2026',
@@ -129,7 +129,7 @@ ABOUT = f"""
 
 # Recent news (newest first): (month and year, text). Keep it short.
 NEWS = [
-    ('Oct 2026', 'U.S. patent application on the detection and grading of age-related macular degeneration published (US 2026/0311875 A1).'),
+    ('Oct 2026', 'U.S. patent application on the detection and grading of age-related macular degeneration published (US&nbsp;2026/0311875&nbsp;A1).'),
     ('Aug 2026', 'Two papers at ICPR 2026: <em>EG-SPXNet</em>, interpretable superpixel graph networks for retinal disease grading, and supergraph attention for multimodal diabetic retinopathy classification from OCT.'),
     ('May 2026', '<em>F2G-AMD</em>, feature-to-graph affinity for AMD grading from fundus images, at ICASSP 2026.'),
     ('Apr 2026', '<em>ProtoStage-NET</em>, a clinically guided foundation model with prototypical learning, and a layer-aware OCT screening model for diabetic retinopathy at ISBI 2026.'),
@@ -267,7 +267,7 @@ def _label(name, sub, w=300):
         size = min(34, int((w - 32) / (0.6 * len(name))))
         out.append(f'<text x="16" y="42" font-family="{FONT}" font-size="{size}" font-weight="700" fill="#0c3c78">{esc(name)}</text>')
     y = 68 if name else 36
-    out.append(f'<text x="16" y="{y}" font-family="{FONT}" font-size="{19 if name else 22}" font-weight="{400 if name else 700}" '
+    out.append(f'<text x="16" y="{y}" font-family="{FONT}" font-size="{22 if name else 23}" font-weight="{400 if name else 700}" '
                f'fill="{"#4a5a6c" if name else "#0c3c78"}">{esc(sub)}</text>')
     return '\n'.join(out)
 
@@ -377,7 +377,34 @@ def tile_graph(name, sub, seed, pal='teal', **_):
     return _svg('\n'.join(body))
 
 
-TILES = {'oct': tile_oct, 'fundus': tile_fundus, 'graph': tile_graph}
+def tile_review(name, sub, seed, pal='teal', **_):
+    """Review paper: a 2 x 2 mosaic of small cards (fundus disc, OCT bands, graph, bar chart)."""
+    rnd = random.Random(seed)
+    cols = PALETTES[pal]
+    body = []
+    cards = [(16, 92), (156, 92), (16, 146), (156, 146)]
+    for (x, y) in cards:
+        body.append(f'<rect x="{x}" y="{y}" width="128" height="46" rx="7" fill="#ffffff" stroke="#d5dde6"/>')
+    x, y = cards[0]                                   # fundus disc
+    body.append(f'<circle cx="{x + 40}" cy="{y + 23}" r="18" fill="#e9924f"/><circle cx="{x + 50}" cy="{y + 20}" r="5" fill="#ffe7a3"/>')
+    body.append(f'<path d="M{x + 50},{y + 20} Q{x + 34},{y + 12} {x + 26},{y + 16}" stroke="#9c2f1c" stroke-width="1.6" fill="none"/>')
+    x, y = cards[1]                                   # OCT bands
+    for k in range(4):
+        body.append(f'<path d="M{x + 10},{y + 14 + 7 * k} Q{x + 64},{y + 24 + 7 * k} {x + 118},{y + 12 + 7 * k}" stroke="{cols[2 + k]}" stroke-width="5" fill="none"/>')
+    x, y = cards[2]                                   # graph
+    pts = [(x + 20 + 90 * rnd.random(), y + 10 + 26 * rnd.random()) for _ in range(6)]
+    for i in range(5):
+        body.append(f'<line x1="{pts[i][0]:.0f}" y1="{pts[i][1]:.0f}" x2="{pts[i + 1][0]:.0f}" y2="{pts[i + 1][1]:.0f}" stroke="#b9c4d0" stroke-width="1.4"/>')
+    for (px, py) in pts:
+        body.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="4" fill="{cols[5]}"/>')
+    x, y = cards[3]                                   # bar chart
+    for i, hgt in enumerate([14, 24, 30, 20, 34]):
+        body.append(f'<rect x="{x + 16 + 20 * i}" y="{y + 40 - hgt}" width="12" height="{hgt}" rx="2" fill="{cols[3 + (i % 3)]}"/>')
+    body.append(_label(name, sub))
+    return _svg('\n'.join(body))
+
+
+TILES = {'oct': tile_oct, 'fundus': tile_fundus, 'graph': tile_graph, 'review': tile_review}
 
 
 # ------------------------------------------------------------- page pieces
@@ -423,7 +450,7 @@ def socials():
 
 def footer():
     return f"""    <footer class="footer">
-      <p>&copy; 2026 {NAME}. Last updated {UPDATED}.</p>
+      <p>&copy; 2026 {NAME}. Last updated {UPDATED.replace(' ', '&nbsp;')}.</p>
     </footer>
   </div>
 </body>
@@ -648,7 +675,12 @@ def build_publications():
           e.hidden = !ok;
           if (ok) shown++;
         }});
-        blocks.forEach(function (b) {{ b.hidden = !b.querySelector('.pub-entry:not([hidden])'); }});
+        blocks.forEach(function (b) {{
+          var n = b.querySelectorAll('.pub-entry:not([hidden])').length;
+          b.hidden = !n;
+          var c = b.querySelector('.count');
+          if (c) c.textContent = '(' + n + ')';
+        }});
         count.textContent = (type === 'all' && !first.checked) ? '' : 'Showing ' + shown + ' of ' + entries.length + '.';
       }}
       buttons.forEach(function (b) {{
@@ -672,7 +704,7 @@ def build_publications():
 
 def build_cv():
     counts = Counter(p['type'] for p in PUBS)
-    profiles = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in PROFILES)
+    profiles = '&nbsp;· '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in PROFILES)
     desc = f'Curriculum vitae of {NAME}: education, experience, awards, patents and professional service.'
     page = head(f'CV - {NAME}', desc, '/cv/') + nav('CV') + f"""    <header class="page-head">
       <h1>Curriculum Vitae</h1>
@@ -687,7 +719,7 @@ def build_cv():
       <ul>
         <li><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="mailto:mohmed.elsharkawy@mans.edu.eg">mohmed.elsharkawy@mans.edu.eg</a></li>
         <li><strong>Address:</strong> Paul C. Lutz Hall, Room 419, 2301 S. Third St., University of Louisville, Louisville, KY, USA</li>
-        <li><strong>Phone:</strong> +1 502-885-0800 (USA) · +20 1069662911 (Egypt)</li>
+        <li><strong>Phone:</strong> +1&nbsp;502-885-0800 (USA) · +20&nbsp;1069662911 (Egypt)</li>
       </ul>
     </section>
 

@@ -72,5 +72,5 @@
 <circle cx="21" cy="163" r="6.3" fill="#5f4a9c" stroke="#fff" stroke-width="1.5"/>
 <circle cx="80" cy="118" r="7.2" fill="#5f4a9c" stroke="#fff" stroke-width="1.5"/>
 <circle cx="161" cy="172" r="6.0" fill="#5f4a9c" stroke="#fff" stroke-width="1.5"/>
-<text x="16" y="36" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0c3c78">OCT supergraph · DR</text>
+<text x="16" y="36" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#0c3c78">OCT supergraph · DR</text>
 </svg>

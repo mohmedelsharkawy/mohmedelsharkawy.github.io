@@ -226,3 +226,11 @@ table.news td.news-date { width: 1%; white-space: nowrap; padding-right: 18px; c
 .header-info p.role2 { font-size: 1.05em; margin-top: -4px; }
 .year-block h2 .count { color: var(--muted); font-weight: normal; font-size: 0.8em; }
 @media (max-width: 600px) { table.news td.news-date { padding-right: 10px; font-size: 0.9em; } }
+/* layout review fixes (2026-12-18) */
+.filters { gap: 8px 6px; }
+.filter { padding: 4px 12px; }
+.first-only { flex-basis: 100%; margin-left: 0; }
+#pubCount:empty { display: none; }
+h2 { line-height: 1.25; }
+.ruled li:last-child { padding-bottom: 0; }
+#profiles a { white-space: nowrap; }

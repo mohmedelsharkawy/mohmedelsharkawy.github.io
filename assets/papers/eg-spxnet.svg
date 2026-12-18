@@ -74,5 +74,5 @@
 <circle cx="194" cy="120" r="5.1" fill="#3ea394" stroke="#fff" stroke-width="1.5"/>
 <circle cx="282" cy="150" r="6.0" fill="#3ea394" stroke="#fff" stroke-width="1.5"/>
 <text x="16" y="42" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#0c3c78">EG-SPXNet</text>
-<text x="16" y="68" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#4a5a6c">Graph · retinal grading</text>
+<text x="16" y="68" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#4a5a6c">Graph · retinal grading</text>
 </svg>
